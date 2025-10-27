@@ -2,7 +2,7 @@ import telebot
 import sqlite3
 from dotenv import load_dotenv
 import os
-
+import webbrowser
 load_dotenv()
 bot = telebot.TeleBot(os.getenv('TOKEN'))
 
@@ -18,6 +18,9 @@ def start(message):
     conn.close()
     bot.send_message(message.chat.id, f'Добрый день {message.from_user.first_name}!')
     menu(message)
+@bot.message_handler(commands=['help'])
+def help(message):
+    webbrowser.open('https://www.youtube.com/watch?v=2Q_ZzBGPdqE&list=RD2Q_ZzBGPdqE&start_radio=1')
 
 
 def menu(message):
